@@ -1,7 +1,6 @@
 
 'use server';
 
-import { suggestProduct } from '@/ai/flows/productSuggester';
 import { z } from 'zod';
 
 const emailSchema = z.object({
@@ -26,34 +25,4 @@ export async function captureEmailAction(prevState: any, formData: FormData) {
     message: 'Thank you for subscribing!',
     success: true,
   };
-}
-
-
-const suggestionSchema = z.object({
-    goal: z.string().min(1, { message: "Please select a financial goal." }),
-    investments: z.string(),
-});
-
-export async function getProductSuggestionAction(prevState: any, formData: FormData) {
-    const validatedFields = suggestionSchema.safeParse({
-        goal: formData.get('goal'),
-        investments: formData.get('investments'),
-    });
-
-    if (!validatedFields.success) {
-        return {
-            ...prevState,
-            errors: validatedFields.error.flatten().fieldErrors,
-        };
-    }
-
-    try {
-        const result = await suggestProduct(validatedFields.data);
-        return { suggestion: result, errors: null };
-    } catch (error) {
-        return {
-            ...prevState,
-            errors: { _form: ['An error occurred while generating your suggestion. Please try again.'] },
-        }
-    }
 }

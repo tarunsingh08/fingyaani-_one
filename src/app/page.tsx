@@ -1,4 +1,3 @@
-import { AiSuggester } from "@/components/landing/ai-suggester";
 import { CtaSection } from "@/components/landing/cta-section";
 import { Footer } from "@/components/landing/footer";
 import { HeroSection } from "@/components/landing/hero-section";
@@ -15,7 +14,6 @@ export default function Home() {
         <HeroSection />
         <ProductShowcase />
         <InteractiveTimeline />
-        <AiSuggester />
         <SocialProof />
         <CtaSection />
       </main>

@@ -55,7 +55,6 @@ function Logo() {
 const navLinks = [
   { href: "#products", label: "Products" },
   { href: "#timeline", label: "Timeline" },
-  { href: "#suggestions", label: "Suggestions" },
   { href: "#testimonials", label: "Testimonials" },
 ];
 
