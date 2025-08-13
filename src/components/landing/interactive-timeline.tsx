@@ -49,7 +49,7 @@ export function InteractiveTimeline() {
   });
 
   return (
-    <section id="timeline" ref={ref} className={cn("w-full py-12 md:py-24 lg:py-32",
+    <section id="timeline" ref={ref} className={cn("w-full py-12 md:py-24 lg:py-32 bg-background",
       "transition-all duration-700 ease-out",
       inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
     )}>
