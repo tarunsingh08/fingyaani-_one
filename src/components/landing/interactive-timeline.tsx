@@ -79,10 +79,10 @@ export function InteractiveTimeline() {
               inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-20"
             )}>
                 <Image
-                    src="https://placehold.co/300x500.png"
+                    src="https://placehold.co/300x250.png"
                     alt="Our Journey"
-                    width={300}
-                    height={500}
+                    width={250}
+                    height={300}
                     data-ai-hint="journey path"
                     className="rounded-xl shadow-2xl object-cover w-full h-auto"
                 />
