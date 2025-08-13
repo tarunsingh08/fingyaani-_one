@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-// Mock product data
+// Product data
 const products = [
   {
     name: 'FutureSecure Pension Plan',
@@ -42,10 +42,30 @@ const ProductSuggestionInputSchema = z.object({
 export type ProductSuggestionInput = z.infer<typeof ProductSuggestionInputSchema>;
 
 const ProductSuggestionOutputSchema = z.object({
-  productName: z.string(),
-  reason: z.string(),
+  productName: z.string().describe('The name of the suggested product. Must be one of the actual product names provided.'),
+  reason: z.string().describe('A personalized explanation for why this product was recommended, based on the user\'s goal.'),
 });
 export type ProductSuggestionOutput = z.infer<typeof ProductSuggestionOutputSchema>;
+
+
+const suggestProductPrompt = ai.definePrompt({
+    name: 'suggestProductPrompt',
+    input: { schema: ProductSuggestionInputSchema },
+    output: { schema: ProductSuggestionOutputSchema },
+    prompt: `You are a friendly and knowledgeable financial advisor. Your goal is to recommend the best product to a user based on their financial goals.
+
+Available products:
+- FutureSecure Pension Plan: A stable, long-term investment plan for retirement. Low risk, steady returns.
+- Aggressive Growth Mutual Fund: A high-risk, high-return fund for experienced investors focused on tech and global markets.
+- IPO Early Access: Exclusive access to promising Initial Public Offerings.
+- SafeHaven Government Bonds: Maximum security and predictable income.
+
+User's financial goal: {{{goal}}}
+User's current investments: {{{investments}}}
+
+Based on the user's goal, suggest exactly one product from the list above. Provide a compelling, one-sentence reason why it's the best fit for them.
+`,
+});
 
 
 const suggestProductFlow = ai.defineFlow(
@@ -54,39 +74,9 @@ const suggestProductFlow = ai.defineFlow(
     inputSchema: ProductSuggestionInputSchema,
     outputSchema: ProductSuggestionOutputSchema,
   },
-  async ({ goal }) => {
-    // This is a mock implementation. A real implementation would use an LLM.
-    const goalLower = goal.toLowerCase();
-    
-    if (goalLower.includes('retire') || goalLower.includes('pension') || goalLower.includes('retirement')) {
-      const product = products.find(p => p.key === 'retirement')!;
-      return {
-        productName: product.name,
-        reason: `Based on your goal of retirement, the "${product.name}" is an excellent choice for long-term, stable growth.`,
-      };
-    }
-    
-    if (goalLower.includes('grow') || goalLower.includes('aggressive') || goalLower.includes('high return')) {
-      const product = products.find(p => p.key === 'growth')!;
-      return {
-        productName: product.name,
-        reason: `Your interest in high growth aligns perfectly with our "${product.name}", which targets emerging market opportunities.`,
-      };
-    }
-
-    if (goalLower.includes('safe') || goalLower.includes('secure') || goalLower.includes('low risk') || goalLower.includes('preservation')) {
-        const product = products.find(p => p.key === 'safety')!;
-        return {
-          productName: product.name,
-          reason: `For those prioritizing capital preservation, "${product.name}" offers maximum security.`,
-        };
-    }
-
-    const product = products.find(p => p.key === 'ipo')!;
-    return {
-      productName: product.name,
-      reason: `For general wealth building and discovering new opportunities, our "${product.name}" product provides early access to exciting companies.`,
-    };
+  async (input) => {
+    const { output } = await suggestProductPrompt(input);
+    return output!;
   }
 );
 
