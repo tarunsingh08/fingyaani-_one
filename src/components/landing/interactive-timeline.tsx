@@ -87,18 +87,18 @@ export function InteractiveTimeline() {
       inView ? "opacity-100" : "opacity-0"
     )}>
       <div className="container px-4 md:px-6">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16 items-center">
             <div className={cn("relative flex items-center justify-center", 
               "transition-all duration-1000 ease-out",
               inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-20"
             )}>
                 <Image
-                    src="https://placehold.co/600x800.png"
+                    src="https://placehold.co/400x600.png"
                     alt="Our Journey"
-                    width={600}
-                    height={800}
+                    width={400}
+                    height={600}
                     data-ai-hint="journey path"
-                    className="rounded-xl shadow-2xl object-cover w-full h-full"
+                    className="rounded-xl shadow-2xl object-cover w-full h-auto"
                 />
             </div>
           
