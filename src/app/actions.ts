@@ -1,3 +1,4 @@
+
 'use server';
 
 import { suggestProduct } from '@/ai/flows/productSuggester';
@@ -29,7 +30,7 @@ export async function captureEmailAction(prevState: any, formData: FormData) {
 
 
 const suggestionSchema = z.object({
-    goal: z.string().min(3, { message: "Please elaborate on your financial goal." }),
+    goal: z.string().min(1, { message: "Please select a financial goal." }),
     investments: z.string(),
 });
 

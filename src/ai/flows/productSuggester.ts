@@ -1,4 +1,14 @@
-import { flow } from 'genkit/flow';
+
+'use server';
+/**
+ * @fileOverview A product suggestion AI agent.
+ * 
+ * - suggestProduct - A function that handles the product suggestion process.
+ * - ProductSuggestionInput - The input type for the suggestProduct function.
+ * - ProductSuggestionOutput - The return type for the suggestProduct function.
+ */
+
+import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
 // Mock product data
@@ -25,23 +35,30 @@ const products = [
   },
 ];
 
-export const suggestProduct = flow(
+const ProductSuggestionInputSchema = z.object({
+  goal: z.string().min(3, { message: 'Please describe your goal in more detail.' }),
+  investments: z.string(), // Can be empty
+});
+export type ProductSuggestionInput = z.infer<typeof ProductSuggestionInputSchema>;
+
+const ProductSuggestionOutputSchema = z.object({
+  productName: z.string(),
+  reason: z.string(),
+});
+export type ProductSuggestionOutput = z.infer<typeof ProductSuggestionOutputSchema>;
+
+
+const suggestProductFlow = ai.defineFlow(
   {
-    name: 'suggestProduct',
-    inputSchema: z.object({
-      goal: z.string().min(3, { message: 'Please describe your goal in more detail.' }),
-      investments: z.string(), // Can be empty
-    }),
-    outputSchema: z.object({
-      productName: z.string(),
-      reason: z.string(),
-    }),
+    name: 'suggestProductFlow',
+    inputSchema: ProductSuggestionInputSchema,
+    outputSchema: ProductSuggestionOutputSchema,
   },
   async ({ goal }) => {
     // This is a mock implementation. A real implementation would use an LLM.
     const goalLower = goal.toLowerCase();
     
-    if (goalLower.includes('retire') || goalLower.includes('pension')) {
+    if (goalLower.includes('retire') || goalLower.includes('pension') || goalLower.includes('retirement')) {
       const product = products.find(p => p.key === 'retirement')!;
       return {
         productName: product.name,
@@ -57,7 +74,7 @@ export const suggestProduct = flow(
       };
     }
 
-    if (goalLower.includes('safe') || goalLower.includes('secure') || goalLower.includes('low risk')) {
+    if (goalLower.includes('safe') || goalLower.includes('secure') || goalLower.includes('low risk') || goalLower.includes('preservation')) {
         const product = products.find(p => p.key === 'safety')!;
         return {
           productName: product.name,
@@ -72,3 +89,7 @@ export const suggestProduct = flow(
     };
   }
 );
+
+export async function suggestProduct(input: ProductSuggestionInput): Promise<ProductSuggestionOutput> {
+  return suggestProductFlow(input);
+}

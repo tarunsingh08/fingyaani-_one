@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useFormState } from "react-dom";
@@ -49,13 +50,14 @@ export function AiSuggester() {
 
   const handleFormSubmit = async (data: SuggestionFormValues) => {
     setIsPending(true);
-    const formData = new FormData();
-    formData.append("goal", data.goal);
-    formData.append("investments", data.investments || "");
+    const formData = new FormData(formRef.current!);
+    // Manually setting form values for server action
+    formData.set("goal", data.goal);
+    formData.set("investments", data.investments || "");
     await formAction(formData);
     setIsPending(false);
   };
-
+  
   useEffect(() => {
     if (formState.errors?._form) {
       toast({
@@ -140,7 +142,7 @@ export function AiSuggester() {
                   </form>
                 </Form>
                 
-                {formState.suggestion && (
+                {formState.suggestion && !isPending && (
                   <Card className="mt-6 bg-primary/5 border-primary/20">
                     <CardHeader>
                       <CardTitle className="text-primary flex items-center gap-2">
