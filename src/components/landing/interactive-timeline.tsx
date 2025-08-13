@@ -27,20 +27,6 @@ const timelineEvents = [
     status: "present",
     icon: Rocket,
   },
-  {
-    date: "Q4 2024",
-    title: "Upcoming: 'Aggressive Growth Fund'",
-    description: "A high-risk, high-return mutual fund focusing on emerging tech and global markets.",
-    status: "future",
-    icon: Clock,
-  },
-  {
-    date: "Q2 2025",
-    title: "Upcoming: 'FutureSecure Pension Plan'",
-    description: "A stable, long-term investment plan designed for a secure retirement.",
-    status: "future",
-    icon: Clock,
-  },
 ];
 
 function TimelineItem({ event, index }: { event: (typeof timelineEvents)[0], index: number }) {
@@ -87,16 +73,16 @@ export function InteractiveTimeline() {
       inView ? "opacity-100" : "opacity-0"
     )}>
       <div className="container px-4 md:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16 items-center">
+        <div className="grid gap-10 lg:grid-cols-[0.75fr_1fr] lg:gap-16 items-center">
             <div className={cn("relative flex items-center justify-center", 
               "transition-all duration-1000 ease-out",
               inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-20"
             )}>
                 <Image
-                    src="https://placehold.co/400x600.png"
+                    src="https://placehold.co/300x500.png"
                     alt="Our Journey"
-                    width={400}
-                    height={600}
+                    width={300}
+                    height={500}
                     data-ai-hint="journey path"
                     className="rounded-xl shadow-2xl object-cover w-full h-auto"
                 />
