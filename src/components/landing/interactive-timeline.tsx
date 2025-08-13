@@ -12,8 +12,6 @@ const timelineEvents = [
     description: "Fingyaan was established with a mission to democratize access to premium financial products.",
     status: "completed",
     icon: Building,
-    image: "https://placehold.co/600x400.png",
-    hint: "startup office",
   },
   {
     date: "Q3 2023",
@@ -21,8 +19,6 @@ const timelineEvents = [
     description: "Our first product, a secure government bond fund, was successfully launched to the public.",
     status: "completed",
     icon: CheckCircle2,
-    image: "https://placehold.co/600x400.png",
-    hint: "secure vault",
   },
   {
     date: "Q2 2024",
@@ -30,8 +26,6 @@ const timelineEvents = [
     description: "Get exclusive access to promising Initial Public Offerings before they hit the market.",
     status: "present",
     icon: Rocket,
-    image: "https://placehold.co/600x400.png",
-    hint: "rocket launch",
   },
   {
     date: "Q4 2024",
@@ -39,8 +33,6 @@ const timelineEvents = [
     description: "A high-risk, high-return mutual fund focusing on emerging tech and global markets.",
     status: "future",
     icon: Clock,
-    image: "https://placehold.co/600x400.png",
-    hint: "stock chart",
   },
   {
     date: "Q2 2025",
@@ -48,15 +40,13 @@ const timelineEvents = [
     description: "A stable, long-term investment plan designed for a secure retirement.",
     status: "future",
     icon: Clock,
-    image: "https://placehold.co/600x400.png",
-    hint: "happy retirement",
   },
 ];
 
-function TimelineItem({ event, isEven }: { event: (typeof timelineEvents)[0], isEven: boolean }) {
+function TimelineItem({ event, index }: { event: (typeof timelineEvents)[0], index: number }) {
   const { ref, inView } = useInView({
     triggerOnce: true,
-    threshold: 0.2,
+    threshold: 0.5,
   });
   const Icon = event.icon;
 
@@ -64,38 +54,22 @@ function TimelineItem({ event, isEven }: { event: (typeof timelineEvents)[0], is
     <div
       ref={ref}
       className={cn(
-        "relative flex items-center group",
-        "transition-all duration-700 ease-out",
-        isEven ? "justify-start" : "justify-end",
-        inView ? "opacity-100 translate-y-0" : `opacity-0 ${isEven ? "-translate-x-10" : "translate-x-10"}`
+        "relative pl-8",
+        "transition-all duration-500 ease-out",
+        inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-5",
       )}
+      style={{transitionDelay: `${index * 150}ms`}}
     >
-      <div
-        className={cn(
-          "w-full md:w-5/12 p-6 rounded-lg shadow-lg bg-card border transition-all duration-300 ease-in-out group-hover:shadow-xl group-hover:scale-105",
-          isEven ? "md:mr-auto" : "md:ml-auto"
-        )}
-      >
-        <Image
-          src={event.image}
-          alt={event.title}
-          width={600}
-          height={400}
-          data-ai-hint={event.hint}
-          className="rounded-md mb-4 object-cover"
-        />
-        <p className="text-sm font-semibold text-primary">{event.date}</p>
-        <h3 className="mt-1 text-xl font-bold">{event.title}</h3>
-        <p className="mt-2 text-muted-foreground">{event.description}</p>
-      </div>
-
-      <div className="absolute left-1/2 -translate-x-1/2 w-10 h-10 bg-background rounded-full border-2 flex items-center justify-center">
-        <Icon className={cn("w-5 h-5", {
-          "text-green-500": event.status === "completed",
-          "text-primary animate-pulse": event.status === "present",
-          "text-muted-foreground": event.status === "future",
-        })} />
-      </div>
+        <div className="absolute left-0 top-1.5 w-4 h-4 bg-background rounded-full border-2 flex items-center justify-center">
+            <Icon className={cn("w-5 h-5", {
+            "text-green-500": event.status === "completed",
+            "text-primary animate-pulse": event.status === "present",
+            "text-muted-foreground": event.status === "future",
+            })} />
+        </div>
+      <p className="text-sm font-semibold text-primary">{event.date}</p>
+      <h3 className="mt-1 text-lg font-bold">{event.title}</h3>
+      <p className="mt-1 text-muted-foreground">{event.description}</p>
     </div>
   );
 }
@@ -108,27 +82,43 @@ export function InteractiveTimeline() {
   });
 
   return (
-    <section id="timeline" ref={ref} className={cn("w-full py-12 md:py-24 lg:py-32 bg-secondary",
+    <section id="timeline" ref={ref} className={cn("w-full py-12 md:py-24 lg:py-32 bg-secondary overflow-hidden",
       "transition-all duration-700 ease-out",
-      inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+      inView ? "opacity-100" : "opacity-0"
     )}>
       <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm">Our Journey</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Roadmap to Innovation</h2>
-            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Follow our journey as we roll out groundbreaking financial products. Here's a look at our milestones, past, present, and future.
-            </p>
-          </div>
-        </div>
-        <div className="relative mt-12">
-          <div className="absolute left-1/2 -translate-x-1/2 w-0.5 h-full bg-border" aria-hidden="true" />
-          <div className="space-y-12">
-            {timelineEvents.map((event, index) => (
-              <TimelineItem key={index} event={event} isEven={index % 2 === 0} />
-            ))}
-          </div>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className={cn("relative flex items-center justify-center", 
+              "transition-all duration-1000 ease-out",
+              inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-20"
+            )}>
+                <Image
+                    src="https://placehold.co/600x800.png"
+                    alt="Our Journey"
+                    width={600}
+                    height={800}
+                    data-ai-hint="journey path"
+                    className="rounded-xl shadow-2xl object-cover w-full h-full"
+                />
+            </div>
+          
+            <div className="flex flex-col justify-center">
+                <div className="space-y-4 mb-8">
+                    <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm">Our Journey</div>
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Roadmap to Innovation</h2>
+                    <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                    Follow our journey as we roll out groundbreaking financial products. Here's a look at our milestones, past, present, and future.
+                    </p>
+                </div>
+                <div className="relative">
+                    <div className="absolute left-[7px] w-0.5 h-full bg-border" aria-hidden="true" />
+                    <div className="space-y-8">
+                        {timelineEvents.map((event, index) => (
+                            <TimelineItem key={index} event={event} index={index} />
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
       </div>
     </section>
